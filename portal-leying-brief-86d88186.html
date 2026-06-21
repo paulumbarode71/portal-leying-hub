@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐盈 · 一份简明指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fde9e0 0%, #f8d4c0 40%, #f2c2aa 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem;
+            color: #2e241f;
+            line-height: 1.6;
+        }
+
+        .magazine-card {
+            max-width: 820px;
+            width: 100%;
+            background: #fffffffa;
+            backdrop-filter: blur(2px);
+            border-radius: 42px 42px 28px 28px;
+            box-shadow: 0 20px 40px -12px rgba(92, 56, 40, 0.25), 0 6px 16px rgba(0,0,0,0.04);
+            padding: 2.8rem 2.2rem;
+            margin-top: 2.2rem;
+            margin-bottom: 2.5rem;
+            transition: all 0.15s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #e7cbb8;
+            color: #3d2b20;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1.4rem;
+            opacity: 0.7;
+        }
+
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #2e1f17;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: #735f51;
+            margin-bottom: 2rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid #f0ded3;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 530;
+            color: #3f2b1f;
+            margin-top: 2.2rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .section-title::before {
+            content: "·";
+            font-size: 2rem;
+            font-weight: 200;
+            color: #b48b76;
+            line-height: 0;
+            margin-right: 0.1rem;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            color: #3b2c23;
+            font-weight: 400;
+        }
+
+        .highlight-link {
+            font-weight: 500;
+            display: inline-block;
+            background: #fceddf;
+            padding: 0.1rem 0.6rem;
+            border-radius: 28px;
+            transition: background 0.15s, box-shadow 0.15s;
+            text-decoration: none;
+            color: #472e1d;
+            border-bottom: 1px solid transparent;
+        }
+
+        .highlight-link:hover {
+            background: #f4d7c2;
+            box-shadow: 0 1px 6px rgba(130, 80, 50, 0.1);
+            border-bottom: 1px solid #c9a28a;
+        }
+
+        .feature-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .tile {
+            background: #fcf6f0;
+            padding: 1rem 1.4rem;
+            border-radius: 28px;
+            flex: 1 1 180px;
+            border: 1px solid #eddcd0;
+            transition: transform 0.1s ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-2px);
+        }
+
+        .tile em {
+            font-style: normal;
+            font-weight: 500;
+            color: #6c4b35;
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .tile span {
+            font-size: 0.9rem;
+            color: #5c4234;
+        }
+
+        .faq-mini {
+            background: #f8efe8;
+            padding: 1.2rem 1.8rem;
+            border-radius: 32px;
+            margin-top: 2rem;
+            border-left: 6px solid #dbb9a4;
+        }
+
+        .faq-mini p {
+            margin-bottom: 0.4rem;
+        }
+
+        .faq-mini strong {
+            color: #4d3427;
+            font-weight: 550;
+        }
+
+        .footer-note {
+            text-align: center;
+            border-top: 1px solid #edd9cb;
+            padding-top: 1.8rem;
+            margin-top: 2.6rem;
+            font-size: 0.9rem;
+            color: #624d3e;
+        }
+
+        .footer-note a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #412d20;
+            border-bottom: 1px solid #dbbcac;
+            padding-bottom: 0.05rem;
+        }
+
+        .footer-note a:hover {
+            color: #15100c;
+            border-bottom-color: #7b5a46;
+        }
+
+        @media (max-width: 600px) {
+            .magazine-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+            .hero-title {
+                font-size: 2.1rem;
+            }
+            .feature-tiles {
+                flex-direction: column;
+            }
+            .tile {
+                flex: 1 1 100%;
+            }
+        }
+
+        .muted-tip {
+            font-size: 0.85rem;
+            color: #7a6051;
+            background: #f5e7dd;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="magazine-card">
+    <div class="hero-badge">杂志专题 · 简明指南</div>
+    <h1 class="hero-title">乐盈 · 从一次浏览开始</h1>
+    <div class="hero-sub">温和地熟悉，比仓促操作更让人安心</div>
+
+    <p>无论你是刚接触到<a href="https://portal-leying.com" class="highlight-link">乐盈</a>这个名字，还是已经有过几次浏览，这里都有一份轻量的指南，帮你更顺畅地理解它的页面布局与基础功能。整个设计以简洁为线索，不复杂，也无需提前学习。</p>
+
+    <p>你可能会遇到一些带有引导性质的界面，或是一些分类清晰的模块。它们的目的很单纯：让你在几分钟内就能找到自己关心的内容，而不是在菜单里反复兜圈子。从首页到内页，路径保持着直觉式的连贯性。</p>
+
+    <div class="section-title">背景说明</div>
+    <p>这个平台主要面向对信息整理和工具集成有需求的使用者。它的搭建思路是「把常见的事情做得更轻快」——没有大量强制注册的弹窗，也没有刻意堆叠的功能。你看到的卡片、列表、按钮，都是围绕减少认知负担来设计的。</p>
+    <p>值得一提的是，页面的响应速度与结构清晰度，是这里最优先的两个基础体验。几乎所有操作反馈都控制在合理节奏内，不会让你对着空白加载标记发呆。</p>
+
+    <div class="section-title">三个自然切入的场景</div>
+    <div class="feature-tiles">
+        <div class="tile">
+            <em>快速浏览</em>
+            <span>通过首页的摘要卡片，你可以大致了解不同分区的内容方向，不必逐一点开。</span>
+        </div>
+        <div class="tile">
+            <em>集中查找</em>
+            <span>利用页面上方的简洁导航，或直接滚动浏览，就能定位到更具体的功能区块。</span>
+        </div>
+        <div class="tile">
+            <em>轻松收藏</em>
+            <span>遇到感兴趣的项目，配合浏览器书签使用，下次回来依然保持原来的结构。</span>
+        </div>
+    </div>
+
+    <p>如果你是一个喜欢先观察再行动的人，这种节奏恰好合适。建议第一次访问时，可以随手滑动一下页面，感受一下间距和字体节奏——这些细节往往决定了长期使用的舒适度。</p>
+
+    <div class="section-title">常见思考 · 简短摘要</div>
+    <div class="faq-mini">
+        <p><strong>是否需要注册才能看到内容？</strong> 大部分浏览型页面是直接开放的，部分互动功能会提示更具体的步骤。</p>
+        <p><strong>移动设备上效果如何？</strong> 页面做了基础的响应适配，在手机和窄屏上阅读依然自然，按钮和链接有足够的触碰区域。</p>
+        <p><strong>信息会不会太密集？</strong> 每一屏都预留了呼吸感，段落之间、卡片之间都有明确的视觉分层。</p>
+    </div>
+
+    <p style="margin-top: 1.2rem;">如果你已经准备好了，不妨直接访问<span class="muted-tip">portal-leying.com</span>，用你自己的节奏去探索。一切设置都很直白，没有隐藏的门槛。</p>
+
+    <div class="footer-note">
+        <span>更多细节与动态，可时常留意 </span>
+        <a href="https://portal-leying.com">乐盈</a>
+        <span> · 页面内容可能会根据反馈逐步优化，以实际展示为准。</span>
+    </div>
+</div>
+
+</body>
+</html>
